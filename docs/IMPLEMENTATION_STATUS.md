@@ -17,7 +17,7 @@
 - Same-day aggregation is used in rolling-average calculations; chart uses individual entries, so chart aggregation remains.
 - CSV import, JSON import, activity edit, activity details/laps/HR, personal records, filters, calendar.
 - Broad E2E coverage beyond a weight persistence smoke flow and mobile activity entry; RLS integration, auth, export browser tests.
-- Production Vercel deployment.
+- Automatic GitHub-to-Vercel deployments.
 
 ## Verification state
 

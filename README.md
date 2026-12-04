@@ -14,11 +14,11 @@ Open http://localhost:3000. The app starts in **Local mode** without environment
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Copy `.env.example` to `.env.local` and set the project URL and publishable/anon key.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 3. Install the Supabase CLI and link the project.
 4. Review and apply `supabase/migrations/202612050001_initial_schema.sql` with `supabase db push`.
 
-The UI is not yet connected to Supabase Auth or database persistence. Never put the service-role key in a `NEXT_PUBLIC_` variable or client component.
+Supabase browser and server clients are available in `utils/supabase/`, and the Next.js proxy refreshes sessions when credentials are configured. The FITTRACK UI still uses browser-local storage; sign-in and database persistence are not yet connected. Never put the service-role key in a `NEXT_PUBLIC_` variable or client component.
 
 ## Commands
 
