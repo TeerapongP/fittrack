@@ -14,7 +14,7 @@ export class DashboardPage {
   get mainNav() { return this.page.getByRole("navigation", { name: "Main navigation" }); }
   get mobileNav() { return this.page.getByRole("navigation", { name: "Mobile navigation" }); }
   get chart() { return this.page.getByRole("application", { name: "Weight measurements over time" }); }
-  get quickAdd() { return this.page.getByRole("button", { name: "Quick add", exact: true }); }
+  get quickAdd() { return this.page.getByRole("button", { name: "Quick Add", exact: true }); }
 
   async open() {
     await this.page.goto("/");

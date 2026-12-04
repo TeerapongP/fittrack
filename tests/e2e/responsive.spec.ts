@@ -15,7 +15,7 @@ test.describe("responsive data and navigation", () => {
         return Boolean(chart && chart.width > 160 && chart.x >= 0 && chart.x + chart.width <= width);
       }, { message: "The resized chart fits inside the viewport" }).toBe(true);
 
-      if (width >= 960) {
+      if (width >= 768) {
         await expect(dashboard.mainNav).toBeVisible();
         await expect(dashboard.mobileNav).toBeHidden();
         continue;
@@ -29,7 +29,8 @@ test.describe("responsive data and navigation", () => {
       if (!quickAdd || !navigation) throw new Error("Missing mobile controls");
       expect(quickAdd.width).toBeGreaterThanOrEqual(44);
       expect(quickAdd.height).toBeGreaterThanOrEqual(44);
-      expect(quickAdd.y + quickAdd.height).toBeLessThan(navigation.y);
+      expect(quickAdd.y).toBeLessThanOrEqual(navigation.y + navigation.height);
+      expect(quickAdd.y + quickAdd.height).toBeGreaterThanOrEqual(navigation.y);
       for (const button of await dashboard.mobileNav.getByRole("button").all()) {
         const { targetHeight, textWidth, buttonWidth } = await button.evaluate((element) => ({
           targetHeight: element.getBoundingClientRect().height,

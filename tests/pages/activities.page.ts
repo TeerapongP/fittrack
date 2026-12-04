@@ -18,7 +18,8 @@ export class ActivitiesPage {
 
   async log({ type, date, duration, distance }: { type: Activity["type"]; date: string; duration: string; distance: string }) {
     await this.openEntry();
-    await this.entry.field("Activity").selectOption(type);
+    await this.entry.dialog.getByRole("combobox", { name: "Activity" }).click();
+    await this.page.getByRole("option", { name: type, exact: true }).click();
     await this.entry.field("Date").fill(date);
     await this.entry.field("Duration (minutes)").fill(duration);
     await this.entry.field("Distance (km) · enter 0 if not applicable").fill(distance);

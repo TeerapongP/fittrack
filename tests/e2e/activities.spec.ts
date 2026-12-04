@@ -39,7 +39,8 @@ test("validates activity duration and distance while allowing zero-distance work
   await activities.entry.save.click();
   await expect(activities.entry.feedback).toBeVisible();
   await distance.fill("0");
-  await activities.entry.field("Activity").selectOption("Strength");
+  await activities.entry.dialog.getByRole("combobox", { name: "Activity" }).click();
+  await page.getByRole("option", { name: "Strength", exact: true }).click();
   await activities.entry.submit();
   const history = page.getByRole("region", { name: "Activity history" });
   await expect(history.getByText("Strength", { exact: true })).toBeVisible();

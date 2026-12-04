@@ -6,7 +6,11 @@ export class EntryDialog {
   get dialog() { return this.page.getByRole("dialog", { name: this.title, exact: true }); }
   get save() { return this.dialog.getByRole("button", { name: "Save", exact: true }); }
   get feedback() { return this.dialog.getByRole("status"); }
-  field(label: string) { return this.dialog.getByLabel(label, { exact: true }); }
+  field(label: string) {
+    return this.dialog.getByRole("textbox", { name: label, exact: true })
+      .or(this.dialog.getByRole("spinbutton", { name: label, exact: true }))
+      .or(this.dialog.getByRole("combobox", { name: label, exact: true }));
+  }
 
   async submit() {
     await this.save.click();

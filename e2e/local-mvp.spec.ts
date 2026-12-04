@@ -17,7 +17,7 @@ test("records and persists a real weight entry", async ({ page }) => {
 
 test("records an activity on mobile layout", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile navigation check");
-  await page.locator(".quick-add").click();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Quick Add" }).click();
   await page.getByLabel("Duration (minutes)").fill("35");
   await page.getByLabel("Distance (km) · enter 0 if not applicable").fill("3.2");
   await page.getByRole("button", { name: "Save" }).click();

@@ -9,12 +9,12 @@ test("creates weight and distance goals and persists completion progress", async
   await expect(page.getByText("Target 85 kg")).toBeVisible();
   await expect(page.getByText("Target 5 km")).toBeVisible();
 
-  await page.getByRole("button", { name: "Complete goal", exact: true }).first().click();
+  await page.getByRole("checkbox", { name: "Complete goal", exact: true }).first().click();
   await expect(progress).toHaveAttribute("aria-valuenow", "1");
   await expect(page.getByText("Completed", { exact: true })).toBeVisible();
   await page.reload();
   await expect(progress).toHaveAttribute("aria-valuenow", "1");
-  await page.getByRole("button", { name: "Mark goal incomplete", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Mark goal incomplete", exact: true }).click();
   await dashboard.navigate("Goals");
   await expect(progress).toHaveAttribute("aria-valuenow", "0");
 });

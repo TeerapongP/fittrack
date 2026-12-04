@@ -15,7 +15,8 @@ export class GoalsPage {
     await this.page.getByRole("button", { name: "New goal", exact: true }).click();
     await this.entry.field("Goal name").fill(title);
     await this.entry.field("Target").fill(target);
-    await this.entry.field("Unit").selectOption(unit);
+    await this.entry.dialog.getByRole("combobox", { name: "Unit" }).click();
+    await this.page.getByRole("option", { name: unit, exact: true }).click();
     await this.entry.submit();
   }
 }

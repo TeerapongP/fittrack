@@ -13,12 +13,12 @@
   --secondary: #38bdf8;
   --secondary-foreground: #0f172a;
   --muted: #f5f8fc;
-  --muted-foreground: #64748b;
+  --muted-foreground: #5e6f86;
   --muted-on-tint: #5a6b82;
   --accent: #dbeafe;
   --accent-foreground: #1e40af;
   --border: #e2e8f0;
-  --input: #8293aa;
+  --input: #e2e8f0;
   --ring: var(--primary);
   --success: #10b981;
   --warning: #f59e0b;
