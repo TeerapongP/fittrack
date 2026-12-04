@@ -1,0 +1,14 @@
+
+name: FITTRACK checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    uses: ./.github/workflows/playwright.yml

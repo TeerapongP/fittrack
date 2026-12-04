@@ -15,3 +15,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## FITTRACK project notes
+
+- Keep the app local-first only when Supabase environment is not configured; clearly label the mode.
+- Never populate health metrics with sample/fabricated records.
+- Parse browser storage and external data at boundaries with the domain Zod schemas.
+- Keep service-role credentials server-only. Preserve owner-scoped RLS in migrations.
+- Do not cache authenticated health data, GPS samples, or progress photos in the service worker.
+- Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run test:e2e`, and `npm run build` before reporting a completed implementation.
+- Do not claim live Supabase behavior unless verified against a configured project.

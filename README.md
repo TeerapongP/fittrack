@@ -1,4 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FITTRACK
+
+Local-first fitness tracking MVP built with Next.js App Router, TypeScript, Tailwind, Recharts, Zod, and Supabase-ready SQL migrations.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The app starts in **Local mode** without environment variables. Records are saved to this browser's localStorage and do not sync or authenticate. Do not use local mode for sensitive records on a shared device.
+
+## Supabase setup
+
+1. Create a Supabase project.
+2. Copy `.env.example` to `.env.local` and set the project URL and publishable/anon key.
+3. Install the Supabase CLI and link the project.
+4. Review and apply `supabase/migrations/202612050001_initial_schema.sql` with `supabase db push`.
+
+The UI is not yet connected to Supabase Auth or database persistence. Never put the service-role key in a `NEXT_PUBLIC_` variable or client component.
+
+## Commands
+
+```bash
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+See `docs/` for product scope, architecture, database schema, security, testing, integration plan, and implementation status.
 
 ## Getting Started
 

@@ -1,0 +1,31 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f7ff">
+  <title>Offline · FITTRACK</title>
+  <link rel="stylesheet" href="/theme.css">
+  <style>
+    body { margin: 0; padding: 20px; min-height: 100dvh; box-sizing: border-box; display: grid; place-items: center; background: var(--background); color: var(--foreground); font: 16px/1.55 var(--font-ui); }
+    main { max-width: 390px; padding: 26px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--card); box-shadow: var(--shadow-card); }
+    h1 { margin-top: 0; font-size: 26px; }
+    p { color: var(--muted-foreground); }
+    a { display: inline-block; padding: 10px 15px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  </style>
+  <script>
+    try {
+      if (localStorage.getItem("fittrack.appearance") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+</head>
+<body>
+  <main>
+    <h1>You’re offline</h1>
+    <p>Reconnect to load FITTRACK. Your saved records are still on this device.</p>
+    <a href="/">Try again</a>
+  </main>
+</body>
+</html>
